@@ -18,9 +18,10 @@ app.get('/health', (req, res) => {
   res.status(200).json({ status: 'ok', message: 'AI Meeting Assistant API is running' });
 });
 
-// --- API Routes (We will mount our feature routes here later) ---
-// const meetingRoutes = require('./modules/meeting/meeting.routes');
-// app.use('/api/v1/meetings', meetingRoutes);
+// --- API Routes ---
+const meetingRoutes = require('./modules/meeting/meeting.routes');
+
+app.use('/api/v1/meetings', meetingRoutes);
 
 // --- Global Error Handler (Fallback) ---
 app.use((err, req, res, next) => {
